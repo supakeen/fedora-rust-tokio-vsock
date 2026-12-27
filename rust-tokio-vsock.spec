@@ -199,7 +199,13 @@ use the "tonic09" feature of the "%{crate}" crate.
 %check
 # * test_vsock_server requires an external VSOCK echo server on CID 3, port
 #   8000.
-%cargo_test -- -- --exact --skip test_vsock_server
+# * Both split tests bind VMADDR_CID_LOCAL, which is unavailable on some COPR
+#   builders.
+%{cargo_test -- -- --exact %{shrink:
+    --skip test_vsock_server
+    --skip split_vsock
+    --skip into_split_vsock
+}}
 %endif
 
 %changelog
