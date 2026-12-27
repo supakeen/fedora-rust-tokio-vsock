@@ -12,6 +12,9 @@ Summary:        Asynchronous Virtio socket support for Rust
 License:        Apache-2.0
 URL:            https://crates.io/crates/tokio-vsock
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+# * Enable Tokio io-util for split, ReadHalf and WriteHalf in the library build.
+Patch:          tokio-vsock-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -194,7 +197,9 @@ use the "tonic09" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-%cargo_test
+# * test_vsock_server requires an external VSOCK echo server on CID 3, port
+#   8000.
+%cargo_test -- -- --exact --skip test_vsock_server
 %endif
 
 %changelog

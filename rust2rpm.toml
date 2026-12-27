@@ -1,0 +1,7 @@
+[package]
+cargo-toml-patch-comments = ["Enable Tokio io-util for split, ReadHalf and WriteHalf in the library build."]
+
+[tests]
+comments = ["test_vsock_server requires an external VSOCK echo server on CID 3, port 8000."]
+skip = ["test_vsock_server"]
+skip-exact = true
