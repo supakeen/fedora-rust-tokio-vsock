@@ -1,5 +1,8 @@
 [package]
-cargo-toml-patch-comments = ["Enable Tokio io-util for split, ReadHalf and WriteHalf in the library build."]
+cargo-toml-patch-comments = [
+    "Include MIT for Tokio code in src/listener.rs and src/stream.rs.",
+    "Enable Tokio io-util for split, ReadHalf and WriteHalf in the library build.",
+]
 
 [tests]
 comments = [

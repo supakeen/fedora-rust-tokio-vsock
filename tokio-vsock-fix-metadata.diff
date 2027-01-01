@@ -1,5 +1,10 @@
 --- tokio-vsock-0.7.3/Cargo.toml	2006-07-24T01:21:28+00:00
 +++ tokio-vsock-0.7.3/Cargo.toml	2026-12-27T17:35:46.055410+00:00
+@@ -29,3 +29,3 @@
+ readme = "README.md"
+-license = "Apache-2.0"
++license = "Apache-2.0 AND MIT"
+ repository = "https://github.com/rust-vsock/tokio-vsock"
 @@ -67,6 +67,7 @@
  [dependencies.tokio]
  version = "1.53.3"

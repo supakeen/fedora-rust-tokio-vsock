@@ -9,10 +9,11 @@ Version:        0.7.3
 Release:        %autorelease
 Summary:        Asynchronous Virtio socket support for Rust
 
-License:        Apache-2.0
+License:        Apache-2.0 AND MIT
 URL:            https://crates.io/crates/tokio-vsock
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
+# * Include MIT for Tokio code in src/listener.rs and src/stream.rs.
 # * Enable Tokio io-util for split, ReadHalf and WriteHalf in the library build.
 Patch:          tokio-vsock-fix-metadata.diff
 
